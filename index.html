@@ -1,0 +1,1156 @@
+<!doctype html>
+<!--
+  Offline Studio (cmsmaster Tools) — single-file static hub, zero external dependencies.
+  Deploy for $0 on GitHub Pages: put this file + sitemap.xml + robots.txt in the repo root
+  and set Pages to "Deploy from a branch" → main / (root). Expected URL: https://mycms2007.github.io/offline-studio/
+
+  ▶ ONE-LINE LAUNCH TOGGLE: at the very top of the <script> block near the bottom is
+    const STUDIO_CONFIG = { ... }  — flip a product's  live: false  →  true  and re-upload.
+    • live: true          → card shows LIVE pill + real Gumroad Pro / Lite buttons
+    • live: false         → card shows Launching Soon pill + locked button
+    • liteLive: false     → Pro is live but the Lite edition is still queued (ClientBrief today)
+    Current state (2026-12-23): 5 live apps (AI Spend Guard, SoloBill, ClientBrief Pro, JobTrack,
+    SubZero) + 4 queued apps (MoveKit, ReadShelf, HabitPulse, MealPrepOS) — queued listings unlock
+    after Gumroad's rolling 24h cap resets at 2026-12-23 19:53 KST.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline Studio — 9 Private, Single-File HTML Tools for Work, Money &amp; Home</title>
+<meta name="description" content="Nine one-time offline HTML tools that run from a single file: track AI &amp; API spend, invoice and scope freelance work, run a job search, audit subscriptions, plan a move, track reading and habits, and meal-prep. No account, no cloud, free Lite editions.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="cmsmaster">
+<meta name="theme-color" content="#070a10">
+<link rel="canonical" href="https://mycms2007.github.io/offline-studio/">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Offline Studio — cmsmaster Tools">
+<meta property="og:title" content="Offline Studio — 9 tiny, private HTML tools that work offline forever">
+<meta property="og:description" content="AI Spend Guard, SoloBill, ClientBrief, JobTrack, SubZero, MoveKit, ReadShelf, HabitPulse and MealPrepOS: nine single-file offline tools for work, money and home. No account, no cloud, one-time price.">
+<meta property="og:url" content="https://mycms2007.github.io/offline-studio/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Offline Studio — 9 tiny, private HTML tools that work offline forever">
+<meta name="twitter:description" content="Single-file offline tools: AI spend tracker, freelance billing &amp; scope desk, job tracker, subscription audit, moving planner, reading log, habit tracker and meal planner. Free Lite editions.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 22l4-6h16l4 6v18a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z' fill='none' stroke='%23061a17' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 32h12M26 39h8' stroke='%23061a17' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Offline Studio — cmsmaster Tools (9 apps + bundle)",
+  "url": "https://mycms2007.github.io/offline-studio/",
+  "description": "Nine single-file offline HTML tools for solo founders, freelancers, job seekers and everyday home life, plus the Solo Founder Toolset bundle.",
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@type": "ListItem", "position": 1,
+      "item": {
+        "@type": "Product",
+        "name": "AI Spend Guard — Offline AI Subscription & API Spend Tracker",
+        "description": "Track AI subscriptions, API usage and auto top-ups in one offline HTML file. Budget alerts, month-end projection, token cost estimator.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/ai-spend-guard-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/ai-spend-guard-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 2,
+      "item": {
+        "@type": "Product",
+        "name": "SoloBill — Offline Invoice, Quote & Billing Desk",
+        "description": "Quotes, invoices, 3 print-ready PDF layouts, partial payments, overdue flags and a tax reserve estimate in one offline HTML file.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/solobill-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/solobill-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 3,
+      "item": {
+        "@type": "Product",
+        "name": "ClientBrief — Scope of Work & Change Order Studio",
+        "description": "Scope briefs, an out-of-scope (scope-creep) shield, a live Change Order calculator and print-ready A4 Scope of Work and Change Order PDFs in one offline HTML file.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/clientbrief-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/clientbrief-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 4,
+      "item": {
+        "@type": "Product",
+        "name": "JobTrack — Offline Job Tracker, Offer Comparator & Interview Prep",
+        "description": "Kanban application pipeline, follow-up reminders, a total-comp Offer Comparator with Weighted Fit Score, and interview prep in one offline HTML file.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/jobtrack-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/jobtrack-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 5,
+      "item": {
+        "@type": "Product",
+        "name": "SubZero — Offline Subscription & Bill Tracker",
+        "description": "See every recurring subscription and bill, your annual drain, a 12-month renewal calendar, a card breakdown and what canceling saves. One offline HTML file.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/subzero-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/subzero-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 6,
+      "item": {
+        "@type": "Product",
+        "name": "MoveKit — Offline Moving Checklist, Budget & Box Tracker",
+        "description": "An 8-week moving timeline, budget with variance, box inventory, apartment value scores and a utility transfer checklist in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/movekit-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/movekit-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 7,
+      "item": {
+        "@type": "Product",
+        "name": "ReadShelf — Offline Reading Log & Book Notes",
+        "description": "Four reading shelves, half-star ratings, searchable quotes and highlights, Markdown notes export and a yearly reading challenge in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/readshelf-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/readshelf-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 8,
+      "item": {
+        "@type": "Product",
+        "name": "HabitPulse — Offline Habit Tracker with a 16-Week Heatmap",
+        "description": "Daily Done/Skip/Missed check-ins that protect streaks on rest days, a 16-week heatmap, category consistency bars and weekly review prompts in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/habitpulse-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/habitpulse-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 9,
+      "item": {
+        "@type": "Product",
+        "name": "MealPrepOS — Offline Weekly Meal Planner & Grocery List",
+        "description": "A Mon–Sun meal plan grid, a recipe box with real ingredient costs, an auto grocery list that subtracts pantry stock, and pantry expiry alerts in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/mealprepos-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/mealprepos-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 10,
+      "item": {
+        "@type": "Product",
+        "name": "Solo Founder Toolset Bundle — SoloBill Pro + AI Spend Guard Pro",
+        "description": "Two offline HTML apps for the back office of one: a billing desk (quotes, invoices, overdue tracking, tax set-aside) and an AI spend tracker. $27 value for $22.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Bundle", "price": "22", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/solo-founder-bundle" }
+        ]
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --max: 1180px;
+    --emerald: #10b981;
+    --emerald-2: #38bdf8;
+    --cobalt: #3b82f6;
+    --violet: #8b5cf6;
+    --fuchsia: #d946ef;
+    --cyan: #22d3ee;
+    --cyan-2: #67e8f9;
+    --amber: #f59e0b;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #070a10;
+    --bg-grad: radial-gradient(1100px 520px at 82% -12%, rgba(16, 185, 129, .16), transparent 62%),
+               radial-gradient(900px 480px at 4% 4%, rgba(139, 92, 246, .10), transparent 60%),
+               radial-gradient(900px 520px at 55% 112%, rgba(56, 189, 248, .08), transparent 62%);
+    --surface: rgba(14, 19, 28, .86);
+    --surface-2: #111827;
+    --surface-3: #162033;
+    --border: rgba(255, 255, 255, .085);
+    --border-strong: rgba(255, 255, 255, .16);
+    --text: #eef2f8;
+    --text-2: #cfd8e6;
+    --muted: #93a0b5;
+    --faint: #6b7a90;
+    --shadow: 0 24px 60px -28px rgba(0, 0, 0, .85);
+    --header-bg: rgba(7, 10, 16, .78);
+    --btn-ghost-bg: rgba(255, 255, 255, .04);
+    --btn-ghost-hover: rgba(255, 255, 255, .09);
+    --code-bg: rgba(255, 255, 255, .06);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fb;
+    --bg-grad: radial-gradient(1100px 520px at 82% -12%, rgba(16, 185, 129, .12), transparent 62%),
+               radial-gradient(900px 480px at 4% 4%, rgba(139, 92, 246, .08), transparent 60%),
+               radial-gradient(900px 520px at 55% 112%, rgba(56, 189, 248, .08), transparent 62%);
+    --surface: rgba(255, 255, 255, .92);
+    --surface-2: #f1f4f9;
+    --surface-3: #e8edf5;
+    --border: rgba(15, 23, 42, .09);
+    --border-strong: rgba(15, 23, 42, .17);
+    --text: #0c1320;
+    --text-2: #243044;
+    --muted: #4d5b70;
+    --faint: #6f7c90;
+    --shadow: 0 24px 55px -30px rgba(15, 23, 42, .35);
+    --header-bg: rgba(246, 248, 251, .84);
+    --btn-ghost-bg: rgba(15, 23, 42, .035);
+    --btn-ghost-hover: rgba(15, 23, 42, .075);
+    --code-bg: rgba(15, 23, 42, .06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg-grad), var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color .25s var(--ease), color .25s var(--ease);
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 10px; font-weight: 700;
+  }
+  .skip-link:focus { left: 12px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-2) 55%, var(--cobalt));
+    color: #04211a;
+    box-shadow: 0 8px 22px -10px rgba(16, 185, 129, .9);
+  }
+  .brand-mark svg { width: 19px; height: 19px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-weight: 800; font-size: 15.5px; letter-spacing: -.02em; }
+  .brand-sub { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
+  .site-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .site-nav a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 650;
+    padding: 8px 12px; border-radius: 9px; transition: background-color .15s, color .15s;
+  }
+  .site-nav a:hover { background: var(--btn-ghost-bg); color: var(--text); }
+  .theme-toggle {
+    flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--btn-ghost-bg); border: 1px solid var(--border); cursor: pointer;
+    transition: background-color .15s, border-color .15s, transform .15s;
+  }
+  .theme-toggle:hover { background: var(--btn-ghost-hover); border-color: var(--border-strong); }
+  .theme-toggle:active { transform: scale(.96); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .theme-toggle .icon-sun { display: none; }
+  html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+  @media (max-width: 720px) { .site-nav a:not(.nav-cta) { display: none; } }
+  @media (max-width: 420px) { .brand-sub { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 76px 0 42px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--emerald); margin-bottom: 18px;
+  }
+  html[data-theme="light"] .eyebrow { color: #047857; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(16, 185, 129, .16); }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.2vw, 4rem);
+    letter-spacing: -.04em; line-height: 1.04;
+    max-width: 18ch;
+    background: linear-gradient(180deg, var(--text) 20%, var(--muted) 135%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(92deg, var(--emerald), var(--emerald-2) 48%, var(--cyan-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-lead { margin-top: 20px; max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--muted); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 20px; border-radius: 12px;
+    font-weight: 750; font-size: 14.5px; text-decoration: none; letter-spacing: -.01em;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .15s var(--ease), background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    color: #03191a;
+    box-shadow: 0 16px 36px -16px rgba(16, 185, 129, .75);
+  }
+  .btn-primary:hover { box-shadow: 0 20px 44px -16px rgba(16, 185, 129, .9); transform: translateY(-1px); }
+  .btn-ghost { background: var(--btn-ghost-bg); border-color: var(--border-strong); color: var(--text); }
+  .btn-ghost:hover { background: var(--btn-ghost-hover); transform: translateY(-1px); }
+  .btn svg { width: 16px; height: 16px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 650; color: var(--muted);
+    background: var(--btn-ghost-bg); border: 1px solid var(--border);
+  }
+  .pill svg { width: 13px; height: 13px; color: var(--emerald); }
+  html[data-theme="light"] .pill svg { color: #059669; }
+
+  /* ---------- Sections ---------- */
+  section { scroll-margin-top: 84px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+  .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.035em; }
+  .section-head p { max-width: 52ch; color: var(--muted); font-size: 15px; }
+  #products { padding: 26px 0 10px; }
+
+  /* ---------- Category filter pills ---------- */
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 40px; padding: 0 15px; border-radius: 999px;
+    background: var(--btn-ghost-bg); border: 1px solid var(--border);
+    color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer;
+    transition: background-color .15s, border-color .15s, color .15s, transform .15s;
+  }
+  .filter-pill:hover { color: var(--text); background: var(--btn-ghost-hover); border-color: var(--border-strong); }
+  .filter-pill:active { transform: scale(.98); }
+  .filter-pill.is-active {
+    color: #03191a; border-color: transparent;
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    box-shadow: 0 12px 26px -16px rgba(16, 185, 129, .9);
+  }
+  .filter-pill .count {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+    border-radius: 999px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+    background: rgba(120, 130, 150, .18);
+  }
+  .filter-pill.is-active .count { background: rgba(3, 25, 26, .16); }
+  .filter-status { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+  @media (max-width: 640px) { .filter-status { margin-left: 0; width: 100%; } }
+
+  /* ---------- Product grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .hero { padding: 52px 0 30px; }
+  }
+
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    padding: 22px 20px 20px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+    opacity: .9;
+  }
+  .card::after {
+    content: ""; position: absolute; top: -80px; right: -80px; width: 220px; height: 220px;
+    background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+    opacity: .55; pointer-events: none;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 32px 70px -30px rgba(0, 0, 0, .75); }
+  html[data-theme="light"] .card:hover { box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .3); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px; position: relative; z-index: 1; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex: none;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    color: #041318;
+    box-shadow: 0 12px 26px -12px var(--accent-glow);
+  }
+  .icon svg { width: 23px; height: 23px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  }
+  .badge-live { color: var(--emerald); background: rgba(16, 185, 129, .12); border: 1px solid rgba(16, 185, 129, .3); }
+  html[data-theme="light"] .badge-live { color: #047857; }
+  .badge-soon { color: var(--cyan); background: rgba(34, 211, 238, .12); border: 1px solid rgba(34, 211, 238, .32); }
+  html[data-theme="light"] .badge-soon { color: #0e7490; }
+  .badge .pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .card h3 { font-size: 1.28rem; letter-spacing: -.03em; margin-bottom: 4px; position: relative; z-index: 1; }
+  .card .for { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; position: relative; z-index: 1; }
+  html[data-theme="light"] .card .for { color: var(--accent-text-light, var(--accent-text)); }
+  .card .tagline { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; position: relative; z-index: 1; min-height: 3.1em; }
+  .card ul { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; position: relative; z-index: 1; flex: 1; }
+  .card li { position: relative; padding-left: 20px; font-size: 12.8px; color: var(--text-2); line-height: 1.45; }
+  .card li::before {
+    content: ""; position: absolute; left: 2px; top: .42em; width: 10px; height: 10px; border-radius: 4px;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); opacity: .85;
+  }
+  .price-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 14px; position: relative; z-index: 1; flex-wrap: wrap; }
+  .price-row .amount { font-size: 1.55rem; font-weight: 850; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .price-row .note { font-size: 11.5px; color: var(--faint); }
+  .actions { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
+  .btn-card { min-height: 40px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; width: 100%; }
+  .btn-lite { background: var(--btn-ghost-bg); border-color: var(--border-strong); color: var(--text); }
+  .btn-lite:hover { background: var(--btn-ghost-hover); }
+  .btn-accent { background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); color: #041318; }
+  .btn-accent:hover { transform: translateY(-1px); }
+  .soon-box {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center;
+    background: var(--btn-ghost-bg); border: 1px dashed var(--border-strong); color: var(--muted);
+  }
+  .soon-note { font-size: 11.5px; color: var(--faint); text-align: center; width: 100%; }
+
+  /* Status visibility — driven by .is-soon / .is-lite-soon classes set from STUDIO_CONFIG */
+  .card .badge-live, .card .badge-soon { display: none; }
+  .card:not(.is-soon) .badge-live { display: inline-flex; }
+  .card.is-soon .badge-soon { display: inline-flex; }
+  .card .act-pro, .card .act-lite, .card .soon-box, .card .soon-note, .card .only-live, .card .only-soon { display: none; }
+  .card:not(.is-soon) .act-pro { display: inline-flex; }
+  .card:not(.is-soon):not(.is-lite-soon) .act-lite { display: inline-flex; }
+  .card.is-soon .soon-box { display: flex; }
+  .card.is-soon .soon-card { display: block; }
+  .card:not(.is-soon).is-lite-soon .soon-lite { display: block; }
+  .card:not(.is-soon) .only-live { display: inline; }
+  .card.is-soon .only-soon { display: inline; }
+  .card.is-soon:hover { transform: none; }
+  .card.is-soon { border-style: dashed; border-color: var(--border-strong); }
+
+  /* ---------- Bundle ---------- */
+  .bundle-band { padding: 34px 0 6px; }
+  .bundle {
+    position: relative; border-radius: 24px; overflow: hidden;
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  .bundle::before {
+    content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: 24px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(16, 185, 129, .7), rgba(56, 189, 248, .5) 40%, transparent 70%, rgba(245, 158, 11, .5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .bundle::after {
+    content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(16, 185, 129, .18), transparent 66%); pointer-events: none;
+  }
+  .bundle-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; }
+  @media (max-width: 860px) { .bundle-grid { grid-template-columns: 1fr; } }
+  .bundle h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 12px; }
+  .bundle p { color: var(--muted); max-width: 56ch; }
+  .bundle-includes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  @media (max-width: 520px) { .bundle-includes { grid-template-columns: 1fr; } }
+  .bundle-item {
+    display: flex; gap: 11px; align-items: center; padding: 12px 14px; border-radius: 13px;
+    background: var(--btn-ghost-bg); border: 1px solid var(--border);
+  }
+  .bundle-item .mini { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #041318; }
+  .bundle-item .mini svg { width: 18px; height: 18px; }
+  .bundle-item strong { display: block; font-size: 13.5px; letter-spacing: -.01em; }
+  .bundle-item span { font-size: 11.5px; color: var(--faint); }
+  .bundle-price { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--border); }
+  .bundle-price .was { font-size: 13px; color: var(--faint); text-decoration: line-through; }
+  .bundle-price .now { font-size: 2.6rem; font-weight: 850; letter-spacing: -.05em; line-height: 1; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  .bundle-price .save { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #052e1e; background: linear-gradient(135deg, #34d399, #22d3ee); margin-bottom: 14px; }
+  .bundle-price .btn { width: 100%; }
+  .bundle-price .fine { font-size: 11.5px; color: var(--faint); margin-top: 10px; text-align: center; width: 100%; }
+
+  /* ---------- Why / features ---------- */
+  #why { padding: 64px 0 6px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .feature-grid { grid-template-columns: 1fr; } }
+  .feature { padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .feature .fico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 12px; background: var(--btn-ghost-bg); border: 1px solid var(--border); color: var(--emerald); }
+  html[data-theme="light"] .feature .fico { color: #059669; }
+  .feature .fico svg { width: 18px; height: 18px; }
+  .feature h3 { font-size: 1rem; margin-bottom: 6px; letter-spacing: -.02em; }
+  .feature p { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- FAQ ---------- */
+  #faq { padding: 64px 0 20px; }
+  .faq-list { display: grid; gap: 10px; max-width: 860px; }
+  details {
+    border-radius: 14px; background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+    transition: border-color .2s;
+  }
+  details[open] { border-color: var(--border-strong); }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; flex: none; width: 24px; height: 24px; display: grid; place-items: center;
+    border-radius: 8px; background: var(--btn-ghost-bg); color: var(--muted); font-weight: 500; font-size: 17px;
+    transition: transform .2s var(--ease);
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .answer { padding: 0 18px 16px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  details .answer a { color: var(--emerald-2); text-decoration: underline; text-underline-offset: 3px; }
+  html[data-theme="light"] details .answer a { color: #0369a1; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { margin-top: 60px; border-top: 1px solid var(--border); padding: 30px 0 42px; }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .footer-note { font-size: 12.5px; color: var(--faint); max-width: 62ch; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#products">Skip to tools</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Offline Studio — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Offline Studio</span>
+        <span class="brand-sub">cmsmaster Tools</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#products">Tools</a>
+      <a href="#bundle">Bundle</a>
+      <a href="#why">Why offline</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Private · Offline · One-time price</p>
+      <h1 id="hero-title">Tiny tools that run from <span class="grad">one HTML file.</span></h1>
+      <p class="hero-lead">Nine small apps for work, money and home — for solo founders, freelancers, job seekers and anyone who would rather own a file than rent a login. Double-click it, it opens in your browser, and your numbers never leave your device. No account, no cloud, no monthly fee.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#products">
+          Browse the 9 tools
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#bundle">See the $22 bundle</a>
+      </div>
+      <ul class="hero-pills" aria-label="Highlights">
+        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>9 apps · 1 file each</li>
+        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free Lite editions</li>
+        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No account or server</li>
+        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Works offline forever</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The lineup · 9 apps + bundle</p>
+          <h2 id="products-title">Nine small tools, nine different headaches</h2>
+        </div>
+        <p>Buy once on Gumroad, download a ZIP, keep the files. Pick the part of life you want to fix first — every tool has a free Lite edition to try before deciding.</p>
+      </div>
+
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="Filter tools by category">
+          <button class="filter-pill is-active" type="button" data-filter="all" data-label="all categories" aria-pressed="true">All <span class="count">9</span></button>
+          <button class="filter-pill" type="button" data-filter="work-dev" data-label="Work &amp; Dev" aria-pressed="false">Work &amp; Dev <span class="count">3</span></button>
+          <button class="filter-pill" type="button" data-filter="money-career" data-label="Money &amp; Career" aria-pressed="false">Money &amp; Career <span class="count">2</span></button>
+          <button class="filter-pill" type="button" data-filter="life-home" data-label="Life &amp; Home" aria-pressed="false">Life &amp; Home <span class="count">4</span></button>
+        </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite">Showing all 9 tools</p>
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <!-- 1. AI Spend Guard — emerald → sky · LIVE -->
+        <article class="card" id="ai-spend-guard" data-product="ai-spend-guard" data-cat="work-dev" style="--accent-a:#10b981; --accent-b:#38bdf8; --accent-glow:rgba(16,185,129,.55); --accent-text:#10b981; --accent-text-light:#047857;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 9.8"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>AI Spend Guard</h3>
+          <p class="for">For AI builders &amp; API users</p>
+          <p class="tagline">Know where your AI budget goes — subscriptions, API usage and 2 a.m. auto top-ups in one calm dashboard.</p>
+          <ul>
+            <li>Month total, month-end projection &amp; 80% / 100% budget alerts</li>
+            <li>Subscriptions (yearly → monthly equivalent) + API top-up log</li>
+            <li>Token cost estimator — tokens × requests × rate, input/output split</li>
+            <li>Inline SVG charts, CSV/JSON, dark &amp; light, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/ai-spend-guard-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/ai-spend-guard-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon</span>
+            <span class="soon-note soon-card">Free Lite + Pro ($12) will open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 2. SoloBill — emerald → cobalt · LIVE -->
+        <article class="card" id="solobill" data-product="solobill" data-cat="work-dev" style="--accent-a:#10b981; --accent-b:#3b82f6; --accent-glow:rgba(59,130,246,.55); --accent-text:#3b82f6; --accent-text-light:#1d4ed8;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.5L13 21l-2.5-1.5L8 21l-2-1.5z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>SoloBill</h3>
+          <p class="for">For freelancers &amp; consultants</p>
+          <p class="tagline">Quotes, crisp PDF invoices and overdue alerts — a whole billing desk that never lets a late invoice slip.</p>
+          <ul>
+            <li>Quotes → invoices in one click, auto numbers, partial payments</li>
+            <li>3 print layouts (Minimal · Studio · Classic) — Print / Save PDF</li>
+            <li>Automatic Overdue flags &amp; Tax Reserve % estimate</li>
+            <li>Clients directory, CSV/JSON backup, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$15</span>
+            <span class="note only-live">one-time · $19 after launch</span>
+            <span class="note only-soon">planned · $19 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/solobill-pro" rel="noopener">Get Pro — $15</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/solobill-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon</span>
+            <span class="soon-note soon-card">Free Lite + Pro ($15) will open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 3. ClientBrief — amber gold → orange · Pro LIVE, Lite queued (is-lite-soon) -->
+        <article class="card is-lite-soon" id="clientbrief" data-product="clientbrief" data-cat="work-dev" style="--accent-a:#f59e0b; --accent-b:#fb923c; --accent-glow:rgba(245,158,11,.55); --accent-text:#f59e0b; --accent-text-light:#b45309;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 11.5h5M9 15h3"/><path d="M14.5 19.5l4.5-4.5 1.5 1.5-4.5 4.5-2 .5z"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>ClientBrief</h3>
+          <p class="for">For designers &amp; studios</p>
+          <p class="tagline">Turn “while you're at it, could you just…” into a priced Change Order — with a scope-creep shield that protects your budget.</p>
+          <ul>
+            <li>Scope Briefs with deliverables, milestones &amp; an Out-of-Scope list</li>
+            <li>Live Change Order calculator: hours × rate or flat fee, new total &amp; delivery date</li>
+            <li>Out-of-scope alerts flag unpaid extras before you start</li>
+            <li>Print-ready A4 Scope of Work + Change Order PDFs with signature lines</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$15</span>
+            <span class="note only-live">one-time · $19 after launch</span>
+            <span class="note only-soon">planned · $19 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/clientbrief-pro" rel="noopener">Get Pro — $15</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/clientbrief-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon</span>
+            <span class="soon-note soon-card">Free Lite + Pro ($15) will open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition (1 project · 2 change orders) is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 4. JobTrack — violet → fuchsia · LIVE -->
+        <article class="card" id="jobtrack" data-product="jobtrack" data-cat="money-career" style="--accent-a:#8b5cf6; --accent-b:#d946ef; --accent-glow:rgba(139,92,246,.55); --accent-text:#a78bfa; --accent-text-light:#6d28d9;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/><path d="M10.5 12.5v2h3v-2"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>JobTrack</h3>
+          <p class="for">For active job seekers</p>
+          <p class="tagline">Kanban applications, follow-ups that actually appear, and offer math that catches a $20k mistake.</p>
+          <ul>
+            <li>7-stage Kanban + filterable table, follow-up &amp; interview alerts</li>
+            <li>Offer Comparator: Year 1 &amp; annualized total comp, 2–4 offers</li>
+            <li>Weighted Fit Score with your own weights + comparison chart</li>
+            <li>Interview prep bank, CSV/JSON backup, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/jobtrack-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/jobtrack-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon</span>
+            <span class="soon-note soon-card">Free Lite + Pro ($12) will open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 5. SubZero — icy cyan · LIVE now -->
+        <article class="card" id="subzero" data-product="subzero" data-cat="money-career" style="--accent-a:#67e8f9; --accent-b:#0284c7; --accent-glow:rgba(34,211,238,.55); --accent-text:#22d3ee; --accent-text-light:#0e7490;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11"/><path d="M9.5 4.2L12 6.5l2.5-2.3M9.5 19.8L12 17.5l2.5 2.3M4.8 9.8l3.2-.8-.7-3.2M19.2 14.2l-3.2.8.7 3.2M4.8 14.2l3.2.8-.7 3.2M19.2 9.8l-3.2-.8.7-3.2"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>SubZero</h3>
+          <p class="for">For everyday subscribers</p>
+          <p class="tagline">Subscriptions you forgot you had, in one place — see the annual drain, audit what you use, and track what canceling saves.</p>
+          <ul>
+            <li>Every recurring charge — weekly, monthly, quarterly, yearly, free trials</li>
+            <li>Monthly total, annual drain &amp; a 12-month renewal calendar</li>
+            <li>Keep / review / cancel audit with savings tracker + card breakdown</li>
+            <li>Offline HTML file, no bank connection, 5 currencies, CSV/JSON</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$9</span>
+            <span class="note only-live">one-time · $12 after launch</span>
+            <span class="note only-soon">planned · $12 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/subzero-pro" rel="noopener">Get Pro — $9</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/subzero-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon</span>
+            <span class="soon-note soon-card">Free Lite + Pro ($9) will open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 6. MoveKit — terracotta → rose · QUEUED (is-soon; flip live in STUDIO_CONFIG) -->
+        <article class="card is-soon" id="movekit" data-product="movekit" data-cat="life-home" style="--accent-a:#fb923c; --accent-b:#fb7185; --accent-glow:rgba(251,146,60,.55); --accent-text:#fb923c; --accent-text-light:#c2410c;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>MoveKit</h3>
+          <p class="for">For renters &amp; first-time movers</p>
+          <p class="tagline">An 8-week move plan with a real budget — every box, apartment option and utility transfer in one calm file.</p>
+          <ul>
+            <li>5-phase moving timeline (8 weeks out → first week in) with overdue alerts</li>
+            <li>Budget &amp; deposit tracker with estimated vs. actual variance</li>
+            <li>Box inventory by room &amp; status; 2–4 apartment value scores</li>
+            <li>Address change &amp; utility setup checklist, CSV/JSON backup</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/movekit-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/movekit-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — 2026-12-23 (KST)</span>
+            <span class="soon-note soon-card">Free Lite (15 tasks + 6 budget items) &amp; Pro ($12) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 7. ReadShelf — teal → lime · QUEUED -->
+        <article class="card is-soon" id="readshelf" data-product="readshelf" data-cat="life-home" style="--accent-a:#2dd4bf; --accent-b:#a3e635; --accent-glow:rgba(45,212,191,.55); --accent-text:#2dd4bf; --accent-text-light:#0f766e;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5 7.8 4.5 4.5 5v13c3.3-.5 5.7 0 7.5 1.5 1.8-1.5 4.2-2 7.5-1.5V5c-3.3-.5-5.7 0-7.5 1.5z"/><path d="M12 6.5v13"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>ReadShelf</h3>
+          <p class="for">For readers &amp; book clubs</p>
+          <p class="tagline">Four shelves, quotes you can actually find again, and a yearly reading challenge — in one private reading log.</p>
+          <ul>
+            <li>Currently reading / TBR / finished / DNF shelves + table view</li>
+            <li>Half-star ratings, page progress, searchable notes &amp; highlights</li>
+            <li>Yearly challenge ring, monthly &amp; genre charts, reading-year review</li>
+            <li>Export book notes as Markdown; CSV/JSON; 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$9</span>
+            <span class="note only-live">one-time · $12 after launch</span>
+            <span class="note only-soon">planned · $12 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/readshelf-pro" rel="noopener">Get Pro — $9</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/readshelf-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — 2026-12-23 (KST)</span>
+            <span class="soon-note soon-card">Free Lite (8 books + 12 notes) &amp; Pro ($9) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 8. HabitPulse — rose → amber · QUEUED -->
+        <article class="card is-soon" id="habitpulse" data-product="habitpulse" data-cat="life-home" style="--accent-a:#fb7185; --accent-b:#f59e0b; --accent-glow:rgba(251,113,133,.55); --accent-text:#fb7185; --accent-text-light:#be123c;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 3.4 10 2.2-6 1.4 1H21"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>HabitPulse</h3>
+          <p class="for">For small daily habits</p>
+          <p class="tagline">A habit tracker that forgives a rest day — Done / Skip / Missed, streaks that survive, and 16 weeks of momentum.</p>
+          <ul>
+            <li>Daily check-in grid: Done / Skip / Missed — Skip protects your streak</li>
+            <li>16-week activity heatmap; Daily, weekdays or X-times-a-week habits</li>
+            <li>Category consistency bars + Weekly Review prompts</li>
+            <li>CSV import/export, JSON backup, dark &amp; light, offline</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$9</span>
+            <span class="note only-live">one-time · $12 after launch</span>
+            <span class="note only-soon">planned · $12 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/habitpulse-pro" rel="noopener">Get Pro — $9</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/habitpulse-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — 2026-12-23 (KST)</span>
+            <span class="soon-note soon-card">Free Lite (5 habits + 4-week heatmap) &amp; Pro ($9) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 9. MealPrepOS — saffron → herb · QUEUED -->
+        <article class="card is-soon" id="mealprepos" data-product="mealprepos" data-cat="life-home" style="--accent-a:#facc15; --accent-b:#22c55e; --accent-glow:rgba(250,204,21,.5); --accent-text:#facc15; --accent-text-light:#a16207;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3"/><path d="M8 10v11"/><path d="M16 3c-1.6 1.3-2.3 3.1-2.3 5.2 0 1.5.8 2.5 2.3 2.8V21"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>MealPrepOS</h3>
+          <p class="for">For weekly meal planners</p>
+          <p class="tagline">Plan the week, auto-build the grocery list and know what each meal costs — with pantry stock subtracted automatically.</p>
+          <ul>
+            <li>Mon–Sun meal plan grid with 0.5×–10× servings multipliers</li>
+            <li>Recipe box with real ingredient costs &amp; cost per serving</li>
+            <li>Auto grocery list grouped by aisle, minus pantry In-Stock items</li>
+            <li>Pantry expiry alerts, budget vs. est. cost chart, CSV/JSON</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/mealprepos-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/mealprepos-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — 2026-12-23 (KST)</span>
+            <span class="soon-note soon-card">Free Lite (5 recipes + weekly grid) &amp; Pro ($12) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle -->
+  <section class="bundle-band" id="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <div class="bundle" data-product="bundle">
+        <div class="bundle-grid">
+          <div>
+            <p class="kicker">Best value · Solo Founder Toolset</p>
+            <h2 id="bundle-title">The back office for one: get paid, and know what your AI costs.</h2>
+            <p>Two private, offline HTML apps that replace a stack of subscriptions — <strong>SoloBill Pro</strong> for quotes, invoices, overdue tracking and tax set-aside, and <strong>AI Spend Guard Pro</strong> for every AI subscription and API top-up. One purchase, both files yours forever.</p>
+            <div class="bundle-includes">
+              <div class="bundle-item">
+                <span class="mini" style="background:linear-gradient(135deg,#10b981,#3b82f6)" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.5L13 21l-2.5-1.5L8 21l-2-1.5z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+                </span>
+                <div><strong>SoloBill Pro</strong><span>$15 value · billing desk</span></div>
+              </div>
+              <div class="bundle-item">
+                <span class="mini" style="background:linear-gradient(135deg,#10b981,#38bdf8)" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 9.8"/></svg>
+                </span>
+                <div><strong>AI Spend Guard Pro</strong><span>$12 value · AI spend tracker</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bundle-price">
+            <span class="was">$27 separately</span>
+            <span class="now">$22</span>
+            <span class="save">Save $5</span>
+            <a class="btn btn-primary bundle-live" href="https://cmsmaster.gumroad.com/l/solo-founder-bundle" rel="noopener">Get the bundle — $22</a>
+            <span class="soon-box bundle-soon" aria-disabled="true" hidden>🚀 Launching soon</span>
+            <span class="fine">One-time · instant download · both Quick Start guides included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why offline -->
+  <section id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Why offline HTML tools</p>
+          <h2 id="why-title">Own the file. Skip the login.</h2>
+        </div>
+        <p>No CDN fonts, no chart libraries, no trackers — each app is one self-contained HTML file that keeps working when a server, a subscription or the Wi-Fi doesn't.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11a6.5 6.5 0 0 1 13 0"/><path d="M2 13.5l3.5-2.5L9 13.5"/><path d="M18.5 11a4 4 0 0 1 .4 6"/><path d="M22 13.5L18.5 11 15 13.5"/></svg></span>
+          <h3>Works offline forever</h3>
+          <p>Double-click the file on a plane, in a café, or in ten years. No network request, no sign-in wall.</p>
+        </div>
+        <div class="feature">
+          <span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.3"/></svg></span>
+          <h3>Private by design</h3>
+          <p>Your data lives in your browser's local storage on your device. Nothing is uploaded, sold or synced without you exporting it.</p>
+        </div>
+        <div class="feature">
+          <span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.8 9.8c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2c1.8.3 3 .9 3 2.2s-1.3 2-3 2c-1.5 0-2.6-.6-3.1-1.7"/></svg></span>
+          <h3>One-time price</h3>
+          <p>No monthly fee, no seat count, no upsell wall. Buy once, keep the ZIP, get v1.x updates through Gumroad.</p>
+        </div>
+        <div class="feature">
+          <span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></span>
+          <h3>Free Lite editions</h3>
+          <p>Every tool has a real, working $0+ Lite version — not a nag screen. Try it, and only upgrade if the extra features save you time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Questions, answered honestly</p>
+          <h2 id="faq-title">Before you buy</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Which tools are live right now?</summary>
+          <div class="answer">Five apps are live today: <strong>AI Spend Guard</strong> ($12), <strong>SoloBill</strong> ($15), <strong>ClientBrief</strong> ($15, Pro — its free Lite edition is launching soon), <strong>JobTrack</strong> ($12) and <strong>SubZero</strong> ($9). <strong>MoveKit</strong>, <strong>ReadShelf</strong>, <strong>HabitPulse</strong> and <strong>MealPrepOS</strong> are queued to launch on 2026-12-23 (KST); their cards above switch from “Launching soon” to live buttons on launch day.</div>
+        </details>
+        <details>
+          <summary>How do I open an offline HTML file?</summary>
+          <div class="answer">Unzip the download, then double-click the <code>.html</code> file — it opens in Chrome, Edge, Safari or Firefox like a normal web page. On a phone, save it to Files and open it with your browser. No install, no account and no internet connection are needed.</div>
+        </details>
+        <details>
+          <summary>Do I need an account or an internet connection?</summary>
+          <div class="answer">No. Each app is one self-contained HTML file that runs entirely in your browser. Data is stored in that browser's local storage on that device — use the built-in JSON backup to move between devices.</div>
+        </details>
+        <details>
+          <summary>Is there a free version of each tool?</summary>
+          <div class="answer">Yes — every tool has a $0+ Lite edition. Live now: <a href="https://cmsmaster.gumroad.com/l/ai-spend-guard-lite" rel="noopener">AI Spend Guard Lite</a>, <a href="https://cmsmaster.gumroad.com/l/solobill-lite" rel="noopener">SoloBill Lite</a>, <a href="https://cmsmaster.gumroad.com/l/jobtrack-lite" rel="noopener">JobTrack Lite</a> and <a href="https://cmsmaster.gumroad.com/l/subzero-lite" rel="noopener">SubZero Lite</a>. Launching soon: ClientBrief Lite, MoveKit Lite, ReadShelf Lite, HabitPulse Lite and MealPrepOS Lite. They are real, working apps with honest limits — the best way to see whether the Pro edition is worth it.</div>
+        </details>
+        <details>
+          <summary>What about updates, refunds and taxes?</summary>
+          <div class="answer">v1.x updates are free through Gumroad. Because these are instant digital downloads with free Lite editions to try first, sales are final — but if something doesn't work, email <a href="mailto:mycms2007@gmail.com">mycms2007@gmail.com</a> and I'll make it right. Tax Reserve figures in SoloBill are planning estimates, not tax or financial advice.</div>
+        </details>
+        <details>
+          <summary>Can I use the tools on both my laptop and my phone?</summary>
+          <div class="answer">Yes — copy the HTML file to each device. Data doesn't sync automatically; export a JSON backup on one device and import it on the other. CSV import/export is also included in each Pro app.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">© 2026 Offline Studio · cmsmaster Tools. Independent maker tools — not affiliated with or endorsed by any AI provider, bank, payment service, job board or streaming service. Prices in USD; sale prices apply during launch.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://cmsmaster.gumroad.com" rel="noopener">Gumroad store</a>
+        <a href="mailto:mycms2007@gmail.com">Support</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  /* ======================================================================
+     ▼▼▼  STUDIO CONFIG — the only place you edit to flip a product live  ▼▼▼
+     When a Gumroad listing goes live, change that product's  live: false → true
+     and re-upload index.html. (1 second. That's the whole launch toggle.)
+       • live: true      → LIVE pill + real Gumroad Pro & Lite buttons
+       • live: false     → "Launching soon" pill + locked button
+       • liteLive: false → Pro is live but the free Lite edition is still queued
+     Queued listings unlock after Gumroad's rolling 24h cap resets (2026-12-23 19:53 KST).
+     ====================================================================== */
+  const STUDIO_CONFIG = {
+    products: {
+      "ai-spend-guard": { live: true },
+      "solobill":       { live: true },
+      "clientbrief":    { live: true, liteLive: false },   // Pro LIVE · Lite queued
+      "jobtrack":       { live: true },
+      "subzero":        { live: true },
+      "movekit":        { live: false },                   // queued
+      "readshelf":      { live: false },                   // queued
+      "habitpulse":     { live: false },                   // queued
+      "mealprepos":     { live: false }                    // queued
+    },
+    bundle: { live: true }
+  };
+  /* ▲▲▲  END OF LAUNCH CONFIG  ▲▲▲ */
+
+  (function applyStudioConfig() {
+    document.querySelectorAll('[data-product]').forEach(function (card) {
+      const key = card.getAttribute('data-product');
+      const cfg = key === 'bundle' ? STUDIO_CONFIG.bundle : STUDIO_CONFIG.products[key];
+      const live = !!(cfg && cfg.live);
+      card.classList.toggle('is-soon', !live);
+      card.classList.toggle('is-lite-soon', live && cfg.liteLive === false);
+      if (key === 'bundle') {
+        const liveBtn = card.querySelector('.bundle-live');
+        const soonBtn = card.querySelector('.bundle-soon');
+        if (liveBtn) liveBtn.hidden = !live;
+        if (soonBtn) soonBtn.hidden = live;
+      }
+    });
+  })();
+
+  /* ===== Category filter pills: All · Work & Dev · Money & Career · Life & Home ===== */
+  (function initFilters() {
+    const pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+    const cards = Array.prototype.slice.call(document.querySelectorAll('#productGrid .card'));
+    const status = document.getElementById('filterStatus');
+    if (!pills.length || !cards.length) return;
+    function apply(filter, label) {
+      let shown = 0;
+      cards.forEach(function (card) {
+        const match = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      pills.forEach(function (p) {
+        const on = p.getAttribute('data-filter') === filter;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (status) {
+        status.textContent = filter === 'all'
+          ? 'Showing all ' + shown + ' tools'
+          : 'Showing ' + shown + ' of ' + cards.length + ' tools · ' + label;
+      }
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        apply(pill.getAttribute('data-filter'), pill.getAttribute('data-label') || '');
+      });
+    });
+  })();
+
+  /* ===== Theme toggle (persisted; defaults to system preference, then dark) ===== */
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const KEY = 'offline-studio-theme';
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') {
+      root.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      root.setAttribute('data-theme', 'light');
+    }
+    btn.addEventListener('click', function () {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  })();
+</script>
+</body>
+</html>

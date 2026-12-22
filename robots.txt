@@ -1,0 +1,5 @@
+# Offline Studio — cmsmaster Tools (GitHub Pages)
+User-agent: *
+Allow: /
+
+Sitemap: https://mycms2007.github.io/offline-studio/sitemap.xml
