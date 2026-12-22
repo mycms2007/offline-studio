@@ -9,16 +9,19 @@
     • live: true          → card shows LIVE pill + real Gumroad Pro / Lite buttons
     • live: false         → card shows Launching Soon pill + locked button
     • liteLive: false     → Pro is live but the Lite edition is still queued (ClientBrief today)
-    Current state (2026-12-23): 5 live apps (AI Spend Guard, SoloBill, ClientBrief Pro, JobTrack,
-    SubZero) + 4 queued apps (MoveKit, ReadShelf, HabitPulse, MealPrepOS) — queued listings unlock
-    after Gumroad's rolling 24h cap resets at 2026-12-23 19:53 KST.
+    Current state (2026-12-23): 14 apps (29 Gumroad listings) = 5 live apps + 9 queued apps in two
+    waves, both defaulting to live:false until their Gumroad listing is published:
+      · Wave 1 (9 listings, 2026-12-23 19:55 KST): ClientBrief Lite + MoveKit, ReadShelf, HabitPulse,
+        MealPrepOS (Pro/Lite)
+      · Wave 2 (10 listings, next Gumroad daily window ~2026-12-24 19:55 KST): TripCost, DebtZero,
+        WarrantyBox, PetLog, FocusLedger (Pro/Lite)
 -->
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Offline Studio — 9 Private, Single-File HTML Tools for Work, Money &amp; Home</title>
-<meta name="description" content="Nine one-time offline HTML tools that run from a single file: track AI &amp; API spend, invoice and scope freelance work, run a job search, audit subscriptions, plan a move, track reading and habits, and meal-prep. No account, no cloud, free Lite editions.">
+<title>Offline Studio — 14 Private, Single-File HTML Tools for Work, Money &amp; Home</title>
+<meta name="description" content="Fourteen one-time offline HTML tools that run from a single file: track AI &amp; API spend, invoice, scope and time freelance work, run a job search, audit subscriptions, plan debt payoff, a move, reading, habits, meals, trip budgets, home warranties and pet records. No account, no cloud, free Lite editions.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="cmsmaster">
 <meta name="theme-color" content="#070a10">
@@ -27,13 +30,13 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Offline Studio — cmsmaster Tools">
-<meta property="og:title" content="Offline Studio — 9 tiny, private HTML tools that work offline forever">
-<meta property="og:description" content="AI Spend Guard, SoloBill, ClientBrief, JobTrack, SubZero, MoveKit, ReadShelf, HabitPulse and MealPrepOS: nine single-file offline tools for work, money and home. No account, no cloud, one-time price.">
+<meta property="og:title" content="Offline Studio — 14 tiny, private HTML tools that work offline forever">
+<meta property="og:description" content="AI Spend Guard, SoloBill, ClientBrief, FocusLedger, JobTrack, SubZero, DebtZero, MoveKit, ReadShelf, HabitPulse, MealPrepOS, TripCost, WarrantyBox and PetLog: fourteen single-file offline tools for work, money and home. No account, no cloud, one-time price.">
 <meta property="og:url" content="https://mycms2007.github.io/offline-studio/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Offline Studio — 9 tiny, private HTML tools that work offline forever">
-<meta name="twitter:description" content="Single-file offline tools: AI spend tracker, freelance billing &amp; scope desk, job tracker, subscription audit, moving planner, reading log, habit tracker and meal planner. Free Lite editions.">
+<meta name="twitter:title" content="Offline Studio — 14 tiny, private HTML tools that work offline forever">
+<meta name="twitter:description" content="Single-file offline tools: AI spend tracker, freelance billing, scope &amp; time desk, job tracker, subscription audit, debt payoff planner, moving planner, reading log, habit tracker, meal planner, trip budget &amp; expense split, home warranty vault and pet health binder. Free Lite editions.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 22l4-6h16l4 6v18a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z' fill='none' stroke='%23061a17' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 32h12M26 39h8' stroke='%23061a17' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -41,10 +44,10 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Offline Studio — cmsmaster Tools (9 apps + bundle)",
+  "name": "Offline Studio — cmsmaster Tools (14 apps + bundle)",
   "url": "https://mycms2007.github.io/offline-studio/",
-  "description": "Nine single-file offline HTML tools for solo founders, freelancers, job seekers and everyday home life, plus the Solo Founder Toolset bundle.",
-  "numberOfItems": 10,
+  "description": "Fourteen single-file offline HTML tools for solo founders, freelancers, job seekers, money planners and everyday home life — plus the Solo Founder Toolset bundle.",
+  "numberOfItems": 15,
   "itemListElement": [
     {
       "@type": "ListItem", "position": 1,
@@ -165,6 +168,71 @@
     },
     {
       "@type": "ListItem", "position": 10,
+      "item": {
+        "@type": "Product",
+        "name": "TripCost — Offline Travel Budget, Itinerary & Group Expense Split",
+        "description": "A multi-trip travel budget with a daily-budget pace chart, day-by-day itinerary, group expense log with minimal-transfer settlement, packing checklist and print-ready PDF summary in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/tripcost-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/tripcost-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 11,
+      "item": {
+        "@type": "Product",
+        "name": "DebtZero — Offline Debt Payoff Planner (Snowball vs Avalanche vs Custom)",
+        "description": "Compare Snowball, Avalanche and your own payoff order side by side, simulate extra payments and one-time windfalls, chart the balance burndown and print a debt-free roadmap in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/debtzero-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/debtzero-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 12,
+      "item": {
+        "@type": "Product",
+        "name": "WarrantyBox — Offline Home Inventory & Appliance Warranty Vault",
+        "description": "Room-by-room home inventory with serial numbers, warranty expiry countdowns, replacement-value totals, maintenance schedule, receipt photo thumbnails and an insurance-ready printable report in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/warrantybox-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/warrantybox-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 13,
+      "item": {
+        "@type": "Product",
+        "name": "PetLog — Offline Pet Health Binder, Vaccine Tracker & Vet Expense Ledger",
+        "description": "Pet profiles, vaccine and preventive-med due dates with overdue alerts, a weight trend chart, an annual vet visit and expense ledger and a printable one-page care sheet in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/petlog-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/petlog-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 14,
+      "item": {
+        "@type": "Product",
+        "name": "FocusLedger — Offline Billable Time Tracker & Invoice-Ready Timesheets",
+        "description": "A stopwatch and Pomodoro timer that survive reloads, retainer and fixed-fee budget burn bars with 75% / 100% alerts, weekly and monthly timesheets and an invoice-ready printable report in one offline HTML file. Launching soon.",
+        "brand": { "@type": "Brand", "name": "cmsmaster" },
+        "offers": [
+          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/focusledger-pro" },
+          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/focusledger-lite" }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem", "position": 15,
       "item": {
         "@type": "Product",
         "name": "Solo Founder Toolset Bundle — SoloBill Pro + AI Spend Guard Pro",
@@ -603,16 +671,16 @@
     <div class="wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Private · Offline · One-time price</p>
       <h1 id="hero-title">Tiny tools that run from <span class="grad">one HTML file.</span></h1>
-      <p class="hero-lead">Nine small apps for work, money and home — for solo founders, freelancers, job seekers and anyone who would rather own a file than rent a login. Double-click it, it opens in your browser, and your numbers never leave your device. No account, no cloud, no monthly fee.</p>
+      <p class="hero-lead">Fourteen small apps for work, money and home — for solo founders, freelancers, job seekers and anyone who would rather own a file than rent a login. Double-click it, it opens in your browser, and your numbers never leave your device. No account, no cloud, no monthly fee.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#products">
-          Browse the 9 tools
+          Browse the 14 tools
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="#bundle">See the $22 bundle</a>
       </div>
       <ul class="hero-pills" aria-label="Highlights">
-        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>9 apps · 1 file each</li>
+        <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>14 apps · 1 file each</li>
         <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free Lite editions</li>
         <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No account or server</li>
         <li class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Works offline forever</li>
@@ -625,20 +693,21 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">The lineup · 9 apps + bundle</p>
-          <h2 id="products-title">Nine small tools, nine different headaches</h2>
+          <p class="kicker">The lineup · 14 apps + bundle</p>
+          <h2 id="products-title">Fourteen small tools, fourteen different headaches</h2>
         </div>
         <p>Buy once on Gumroad, download a ZIP, keep the files. Pick the part of life you want to fix first — every tool has a free Lite edition to try before deciding.</p>
       </div>
 
       <div class="filter-row">
         <div class="filters" role="group" aria-label="Filter tools by category">
-          <button class="filter-pill is-active" type="button" data-filter="all" data-label="all categories" aria-pressed="true">All <span class="count">9</span></button>
-          <button class="filter-pill" type="button" data-filter="work-dev" data-label="Work &amp; Dev" aria-pressed="false">Work &amp; Dev <span class="count">3</span></button>
-          <button class="filter-pill" type="button" data-filter="money-career" data-label="Money &amp; Career" aria-pressed="false">Money &amp; Career <span class="count">2</span></button>
+          <button class="filter-pill is-active" type="button" data-filter="all" data-label="all categories" aria-pressed="true">All <span class="count">14</span></button>
+          <button class="filter-pill" type="button" data-filter="work-dev" data-label="Work &amp; Dev" aria-pressed="false">Work &amp; Dev <span class="count">4</span></button>
+          <button class="filter-pill" type="button" data-filter="money-career" data-label="Money &amp; Career" aria-pressed="false">Money &amp; Career <span class="count">3</span></button>
           <button class="filter-pill" type="button" data-filter="life-home" data-label="Life &amp; Home" aria-pressed="false">Life &amp; Home <span class="count">4</span></button>
+          <button class="filter-pill" type="button" data-filter="home-life-admin" data-label="Home &amp; Life Admin" aria-pressed="false">Home &amp; Life Admin <span class="count">3</span></button>
         </div>
-        <p class="filter-status" id="filterStatus" aria-live="polite">Showing all 9 tools</p>
+        <p class="filter-status" id="filterStatus" aria-live="polite">Showing all 14 tools</p>
       </div>
 
       <div class="grid" id="productGrid">
@@ -931,6 +1000,166 @@
           </div>
         </article>
 
+        <!-- 10. TripCost — sky → indigo · BATCH 3 / WAVE 2 QUEUED (is-soon; flip live in STUDIO_CONFIG) -->
+        <article class="card is-soon" id="tripcost" data-product="tripcost" data-cat="home-life-admin" style="--accent-a:#38bdf8; --accent-b:#6366f1; --accent-glow:rgba(56,189,248,.55); --accent-text:#38bdf8; --accent-text-light:#0369a1;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>TripCost</h3>
+          <p class="for">For group travellers &amp; trip budgeters</p>
+          <p class="tagline">Know what the trip costs — and who owes whom — before you land: budget pace, day-by-day itinerary and a minimal-transfer group split.</p>
+          <ul>
+            <li>Multi-trip budget: pace chart, per-person spend &amp; category donut</li>
+            <li>Morning / Afternoon / Evening itinerary with one-click expense logging</li>
+            <li>Who-owes-whom settlement in the fewest payments + packing checklist</li>
+            <li>CSV import/export, JSON backup, 5 currencies, print-ready A4/Letter PDF</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/tripcost-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/tripcost-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — Wave 2 (next Gumroad window)</span>
+            <span class="soon-note soon-card">Free Lite (1 trip · 3 days · 10 expenses) &amp; Pro ($12) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 11. DebtZero — mint → teal · BATCH 3 / WAVE 2 QUEUED -->
+        <article class="card is-soon" id="debtzero" data-product="debtzero" data-cat="money-career" style="--accent-a:#34d399; --accent-b:#0d9488; --accent-glow:rgba(52,211,153,.55); --accent-text:#34d399; --accent-text-light:#047857;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l5.5 5.5 3.5-3.5L20 15"/><path d="M20 10.5V15h-4.5"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>DebtZero</h3>
+          <p class="for">For anyone paying down cards &amp; loans</p>
+          <p class="tagline">See your debt-free date — then make it sooner. Compare Snowball, Avalanche and your own order in one private file.</p>
+          <ul>
+            <li>Snowball vs Avalanche vs Custom order — months, date, total interest</li>
+            <li>Extra-payment slider &amp; one-time windfall simulator update every number live</li>
+            <li>Balance burndown chart, yearly outlook &amp; payment log with progress</li>
+            <li>Printable payoff roadmap, CSV/JSON, 5 currencies, negative-amortization guard</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/debtzero-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/debtzero-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — Wave 2 (next Gumroad window)</span>
+            <span class="soon-note soon-card">Free Lite (3 debts · Snowball vs Avalanche · burndown) &amp; Pro ($12) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 12. WarrantyBox — indigo → slate · BATCH 3 / WAVE 2 QUEUED -->
+        <article class="card is-soon" id="warrantybox" data-product="warrantybox" data-cat="home-life-admin" style="--accent-a:#818cf8; --accent-b:#64748b; --accent-glow:rgba(129,140,248,.55); --accent-text:#818cf8; --accent-text-light:#4338ca;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 20v-6h6v6"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>WarrantyBox</h3>
+          <p class="for">For homeowners &amp; renters</p>
+          <p class="tagline">Every appliance, serial number and warranty date in one private vault — with countdowns, insured value and an insurance-ready report.</p>
+          <ul>
+            <li>Room-by-room inventory: brand, model, serial, price, coverage &amp; claim notes</li>
+            <li>Warranty countdowns (≤30 / ≤90 days) + total replacement value in charts</li>
+            <li>90-day watchlist, maintenance &amp; filter schedule with history</li>
+            <li>Receipt photo thumbnails, insurance-ready PDF, CSV/JSON, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$9</span>
+            <span class="note only-live">one-time · $12 after launch</span>
+            <span class="note only-soon">planned · $12 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/warrantybox-pro" rel="noopener">Get Pro — $9</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/warrantybox-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — Wave 2 (next Gumroad window)</span>
+            <span class="soon-note soon-card">Free Lite (8 items · countdowns · total value) &amp; Pro ($9) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 13. PetLog — apricot → honey · BATCH 3 / WAVE 2 QUEUED -->
+        <article class="card is-soon" id="petlog" data-product="petlog" data-cat="home-life-admin" style="--accent-a:#f97316; --accent-b:#fbbf24; --accent-glow:rgba(249,115,22,.55); --accent-text:#fb923c; --accent-text-light:#c2410c;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.3" cy="9.2" r="1.5"/><circle cx="10.8" cy="6.6" r="1.5"/><circle cx="14.4" cy="7.4" r="1.5"/><circle cx="17.2" cy="10.4" r="1.5"/><path d="M8.4 15.6c0-2.3 1.8-4.1 3.9-4.1s3.8 1.8 3.8 4.1c0 1.7-1.4 2.6-3.8 2.6s-3.9-.9-3.9-2.6z"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>PetLog</h3>
+          <p class="for">For dog, cat &amp; small-pet households</p>
+          <p class="tagline">Every vaccine, weigh-in and vet bill for your pets in one calm binder — overdue alerts, weight trend, yearly expense ledger and a printable care sheet.</p>
+          <ul>
+            <li>Vaccine &amp; preventive-med schedule with overdue / due-soon alerts</li>
+            <li>Weight log with trend chart, kg/lb switch &amp; body condition score</li>
+            <li>Annual vet visit &amp; expense ledger with category donut chart</li>
+            <li>Printable one-page care sheet for the vet or sitter, CSV/JSON, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$9</span>
+            <span class="note only-live">one-time · $12 after launch</span>
+            <span class="note only-soon">planned · $12 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/petlog-pro" rel="noopener">Get Pro — $9</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/petlog-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — Wave 2 (next Gumroad window)</span>
+            <span class="soon-note soon-card">Free Lite (1 pet · 6 vaccine records · 6 weigh-ins) &amp; Pro ($9) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
+        <!-- 14. FocusLedger — indigo → cyan · BATCH 3 / WAVE 2 QUEUED -->
+        <article class="card is-soon" id="focusledger" data-product="focusledger" data-cat="work-dev" style="--accent-a:#6366f1; --accent-b:#22d3ee; --accent-glow:rgba(99,102,241,.55); --accent-text:#818cf8; --accent-text-light:#4338ca;">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5"/><path d="M9.5 2.5h5"/><path d="M12 2.5V6"/></svg>
+            </span>
+            <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Live</span>
+            <span class="badge badge-soon"><span class="pulse" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <h3>FocusLedger</h3>
+          <p class="for">For freelancers billing by the hour or project</p>
+          <p class="tagline">Track every billable hour and protect every budget — stopwatch, retainer burn bars and invoice-ready timesheets in one private file.</p>
+          <ul>
+            <li>Stopwatch &amp; Pomodoro timer that keep counting across reloads</li>
+            <li>Retainer &amp; fixed-fee burn bars with 75% watch / 100% over-budget alerts</li>
+            <li>Weekly &amp; monthly timesheets, invoice summary with 15/30-minute rounding</li>
+            <li>Printable A4/Letter invoice sheet, CSV/JSON, 5 currencies</li>
+          </ul>
+          <div class="price-row">
+            <span class="amount">$12</span>
+            <span class="note only-live">one-time · $15 after launch</span>
+            <span class="note only-soon">planned · $15 regular price</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-accent btn-card act-pro" href="https://cmsmaster.gumroad.com/l/focusledger-pro" rel="noopener">Get Pro — $12</a>
+            <a class="btn btn-lite btn-card act-lite" href="https://cmsmaster.gumroad.com/l/focusledger-lite" rel="noopener">Try Lite — free</a>
+            <span class="soon-box" aria-disabled="true">🚀 Launching soon — Wave 2 (next Gumroad window)</span>
+            <span class="soon-note soon-card">Free Lite (2 active projects · 10 entries · live stopwatch) &amp; Pro ($12) open here on launch day.</span>
+            <span class="soon-note soon-lite">Free Lite edition is launching soon.</span>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -1019,7 +1248,7 @@
       <div class="faq-list">
         <details>
           <summary>Which tools are live right now?</summary>
-          <div class="answer">Five apps are live today: <strong>AI Spend Guard</strong> ($12), <strong>SoloBill</strong> ($15), <strong>ClientBrief</strong> ($15, Pro — its free Lite edition is launching soon), <strong>JobTrack</strong> ($12) and <strong>SubZero</strong> ($9). <strong>MoveKit</strong>, <strong>ReadShelf</strong>, <strong>HabitPulse</strong> and <strong>MealPrepOS</strong> are queued to launch on 2026-12-23 (KST); their cards above switch from “Launching soon” to live buttons on launch day.</div>
+          <div class="answer">Five apps are live today: <strong>AI Spend Guard</strong> ($12), <strong>SoloBill</strong> ($15), <strong>ClientBrief</strong> ($15, Pro — its free Lite edition is launching soon), <strong>JobTrack</strong> ($12) and <strong>SubZero</strong> ($9). The other nine apps are queued behind Gumroad's 10-products-per-day cap in two waves: <strong>Wave 1</strong> (2026-12-23 19:55 KST) — ClientBrief Lite and <strong>MoveKit</strong>, <strong>ReadShelf</strong>, <strong>HabitPulse</strong>, <strong>MealPrepOS</strong>; <strong>Wave 2</strong> (next daily window, ~2026-12-24 19:55 KST) — <strong>TripCost</strong>, <strong>DebtZero</strong>, <strong>WarrantyBox</strong>, <strong>PetLog</strong> and <strong>FocusLedger</strong>. Each card above switches from “Launching soon” to live buttons when its listing is published.</div>
         </details>
         <details>
           <summary>How do I open an offline HTML file?</summary>
@@ -1031,7 +1260,7 @@
         </details>
         <details>
           <summary>Is there a free version of each tool?</summary>
-          <div class="answer">Yes — every tool has a $0+ Lite edition. Live now: <a href="https://cmsmaster.gumroad.com/l/ai-spend-guard-lite" rel="noopener">AI Spend Guard Lite</a>, <a href="https://cmsmaster.gumroad.com/l/solobill-lite" rel="noopener">SoloBill Lite</a>, <a href="https://cmsmaster.gumroad.com/l/jobtrack-lite" rel="noopener">JobTrack Lite</a> and <a href="https://cmsmaster.gumroad.com/l/subzero-lite" rel="noopener">SubZero Lite</a>. Launching soon: ClientBrief Lite, MoveKit Lite, ReadShelf Lite, HabitPulse Lite and MealPrepOS Lite. They are real, working apps with honest limits — the best way to see whether the Pro edition is worth it.</div>
+          <div class="answer">Yes — every tool has a $0+ Lite edition. Live now: <a href="https://cmsmaster.gumroad.com/l/ai-spend-guard-lite" rel="noopener">AI Spend Guard Lite</a>, <a href="https://cmsmaster.gumroad.com/l/solobill-lite" rel="noopener">SoloBill Lite</a>, <a href="https://cmsmaster.gumroad.com/l/jobtrack-lite" rel="noopener">JobTrack Lite</a> and <a href="https://cmsmaster.gumroad.com/l/subzero-lite" rel="noopener">SubZero Lite</a>. Launching soon — Wave 1: ClientBrief Lite, MoveKit Lite, ReadShelf Lite, HabitPulse Lite and MealPrepOS Lite; Wave 2: TripCost Lite, DebtZero Lite, WarrantyBox Lite, PetLog Lite and FocusLedger Lite. They are real, working apps with honest limits — the best way to see whether the Pro edition is worth it.</div>
         </details>
         <details>
           <summary>What about updates, refunds and taxes?</summary>
@@ -1067,19 +1296,26 @@
        • live: true      → LIVE pill + real Gumroad Pro & Lite buttons
        • live: false     → "Launching soon" pill + locked button
        • liteLive: false → Pro is live but the free Lite edition is still queued
-     Queued listings unlock after Gumroad's rolling 24h cap resets (2026-12-23 19:53 KST).
+     Wave 1 listings unlock after Gumroad's rolling 24h cap resets (2026-12-23 19:53–19:55 KST);
+     Wave 2 (TripCost, DebtZero, WarrantyBox, PetLog, FocusLedger) follows in the next daily window
+     (~2026-12-24 19:55 KST+). Both waves ship as live:false here on purpose.
      ====================================================================== */
   const STUDIO_CONFIG = {
     products: {
       "ai-spend-guard": { live: true },
       "solobill":       { live: true },
-      "clientbrief":    { live: true, liteLive: false },   // Pro LIVE · Lite queued
+      "clientbrief":    { live: true, liteLive: false },   // Pro LIVE · Lite queued (Wave 1)
       "jobtrack":       { live: true },
       "subzero":        { live: true },
-      "movekit":        { live: false },                   // queued
-      "readshelf":      { live: false },                   // queued
-      "habitpulse":     { live: false },                   // queued
-      "mealprepos":     { live: false }                    // queued
+      "movekit":        { live: false },                   // Wave 1 queued · 2026-12-23 19:55 KST
+      "readshelf":      { live: false },                   // Wave 1 queued
+      "habitpulse":     { live: false },                   // Wave 1 queued
+      "mealprepos":     { live: false },                   // Wave 1 queued
+      "tripcost":       { live: false },                   // Wave 2 queued · next Gumroad window
+      "debtzero":       { live: false },                   // Wave 2 queued
+      "warrantybox":    { live: false },                   // Wave 2 queued
+      "petlog":         { live: false },                   // Wave 2 queued
+      "focusledger":    { live: false }                    // Wave 2 queued
     },
     bundle: { live: true }
   };
@@ -1101,7 +1337,7 @@
     });
   })();
 
-  /* ===== Category filter pills: All · Work & Dev · Money & Career · Life & Home ===== */
+  /* ===== Category filter pills: All · Work & Dev · Money & Career · Life & Home · Home & Life Admin ===== */
   (function initFilters() {
     const pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
     const cards = Array.prototype.slice.call(document.querySelectorAll('#productGrid .card'));

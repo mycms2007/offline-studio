@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Offline Studio — cmsmaster Tools · 14 single-file HTML apps + bundle (29 Gumroad listings).
+     The whole hub is one indexable page: all 14 product cards, filter pills and JSON-LD ItemList live on this URL. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mycms2007.github.io/offline-studio/</loc>
