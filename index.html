@@ -8,13 +8,12 @@
     const STUDIO_CONFIG = { ... }  — flip a product's  live: false  →  true  and re-upload.
     • live: true          → card shows LIVE pill + real Gumroad Pro / Lite buttons
     • live: false         → card shows Launching Soon pill + locked button
-    • liteLive: false     → Pro is live but the Lite edition is still queued (ClientBrief today)
-    Current state (2026-12-23): 14 apps (29 Gumroad listings) = 5 live apps + 9 queued apps in two
-    waves, both defaulting to live:false until their Gumroad listing is published:
-      · Wave 1 (9 listings, 2026-12-23 19:55 KST): ClientBrief Lite + MoveKit, ReadShelf, HabitPulse,
+    • liteLive: false     → Pro is live but the Lite edition is still queued (not used now)
+    Current state (2026-12-25): 14 apps (29 Gumroad listings) = 9 live apps (19 live listings) + 5
+    queued apps in Wave 2 (10 listings), defaulting to live:false until their Gumroad listing is published:
+      · Wave 1 (9 listings, LIVE 2026-12-24): ClientBrief Lite + MoveKit, ReadShelf, HabitPulse,
         MealPrepOS (Pro/Lite)
-      · Wave 2 (10 listings, next Gumroad daily window ~2026-12-24 19:55 KST): TripCost, DebtZero,
-        WarrantyBox, PetLog, FocusLedger (Pro/Lite)
+      · Wave 2 (10 listings, queued): TripCost, DebtZero, WarrantyBox, PetLog, FocusLedger (Pro/Lite)
 -->
 <html lang="en" data-theme="dark">
 <head>
@@ -84,7 +83,7 @@
         "brand": { "@type": "Brand", "name": "cmsmaster" },
         "offers": [
           { "@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/clientbrief-pro" },
-          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/clientbrief-lite" }
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/clientbrief-lite" }
         ]
       }
     },
@@ -122,8 +121,8 @@
         "description": "An 8-week moving timeline, budget with variance, box inventory, apartment value scores and a utility transfer checklist in one offline HTML file. Launching soon.",
         "brand": { "@type": "Brand", "name": "cmsmaster" },
         "offers": [
-          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/movekit-pro" },
-          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/movekit-lite" }
+          { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/movekit-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/movekit-lite" }
         ]
       }
     },
@@ -135,8 +134,8 @@
         "description": "Four reading shelves, half-star ratings, searchable quotes and highlights, Markdown notes export and a yearly reading challenge in one offline HTML file. Launching soon.",
         "brand": { "@type": "Brand", "name": "cmsmaster" },
         "offers": [
-          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/readshelf-pro" },
-          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/readshelf-lite" }
+          { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/readshelf-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/readshelf-lite" }
         ]
       }
     },
@@ -148,8 +147,8 @@
         "description": "Daily Done/Skip/Missed check-ins that protect streaks on rest days, a 16-week heatmap, category consistency bars and weekly review prompts in one offline HTML file. Launching soon.",
         "brand": { "@type": "Brand", "name": "cmsmaster" },
         "offers": [
-          { "@type": "Offer", "name": "Pro (launching soon)", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/habitpulse-pro" },
-          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/habitpulse-lite" }
+          { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/habitpulse-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/habitpulse-lite" }
         ]
       }
     },
@@ -161,8 +160,8 @@
         "description": "A Mon–Sun meal plan grid, a recipe box with real ingredient costs, an auto grocery list that subtracts pantry stock, and pantry expiry alerts in one offline HTML file. Launching soon.",
         "brand": { "@type": "Brand", "name": "cmsmaster" },
         "offers": [
-          { "@type": "Offer", "name": "Pro (launching soon)", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/mealprepos-pro" },
-          { "@type": "Offer", "name": "Lite (launching soon)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://cmsmaster.gumroad.com/l/mealprepos-lite" }
+          { "@type": "Offer", "name": "Pro", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/mealprepos-pro" },
+          { "@type": "Offer", "name": "Lite", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cmsmaster.gumroad.com/l/mealprepos-lite" }
         ]
       }
     },
@@ -1304,14 +1303,14 @@
     products: {
       "ai-spend-guard": { live: true },
       "solobill":       { live: true },
-      "clientbrief":    { live: true, liteLive: false },   // Pro LIVE · Lite queued (Wave 1)
+      "clientbrief":    { live: true },                    // Pro + Lite LIVE (Wave 1)
       "jobtrack":       { live: true },
       "subzero":        { live: true },
-      "movekit":        { live: false },                   // Wave 1 queued · 2026-12-23 19:55 KST
-      "readshelf":      { live: false },                   // Wave 1 queued
-      "habitpulse":     { live: false },                   // Wave 1 queued
-      "mealprepos":     { live: false },                   // Wave 1 queued
-      "tripcost":       { live: false },                   // Wave 2 queued · next Gumroad window
+      "movekit":        { live: true },                    // Wave 1 LIVE
+      "readshelf":      { live: true },                    // Wave 1 LIVE
+      "habitpulse":     { live: true },                    // Wave 1 LIVE
+      "mealprepos":     { live: true },                    // Wave 1 LIVE
+      "tripcost":       { live: false },                   // Wave 2 queued
       "debtzero":       { live: false },                   // Wave 2 queued
       "warrantybox":    { live: false },                   // Wave 2 queued
       "petlog":         { live: false },                   // Wave 2 queued
